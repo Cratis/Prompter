@@ -1,3 +1,5 @@
+First, read the shared rules at `.cratis/ai/rules/general.md` from the repository root.
+
 # Prompter — project context
 
 The Cratis community's Discord documentation assistant — a RAG bot (C#/.NET,
