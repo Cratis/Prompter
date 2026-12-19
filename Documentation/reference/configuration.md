@@ -31,7 +31,7 @@ Configuration binds to the `Cratis:Prompter` section. Environment variables use 
 | Only these users may use the bot (off when empty) | `Cratis__Prompter__Protection__AllowedUsers__0`, `__1`, … | - |
 | Users refused silently | `Cratis__Prompter__Protection__DeniedUsers__0`, `__1`, … | - |
 | Anthropic API key | `Cratis__Prompter__Anthropic__ApiKey` (or `ANTHROPIC_API_KEY`) | - |
-| Answer model | `Cratis__Prompter__Anthropic__Model` | `claude-sonnet-5` |
+| Answer model | `Cratis__Prompter__Anthropic__Answer__Model` (falls back to `Cratis__Prompter__Anthropic__Model`, `claude-sonnet-5-5`) | `claude-haiku-5-5` |
 | Voyage API key | `Cratis__Prompter__Voyage__ApiKey` | - |
 | Embedding model | `Cratis__Prompter__Voyage__Model` | `voyage-4` |
 | Embedding batch size | `Cratis__Prompter__Voyage__BatchSize` | `128` |
@@ -52,6 +52,8 @@ API keys are never committed - use environment variables or a git-ignored
 |---|---|
 | `dotnet run` | Runs the Discord bot |
 | `dotnet run -- index` | One ingestion pass; prints a summary (pages, embedded, unchanged, removed, duration) |
+| `dotnet run -- index --full --confirm-full-reindex="FULL REINDEX"` | Re-embeds everything; a full pass is refused without the confirmation and cannot run as scheduled |
+| `dotnet run -- migrate` | Creates or updates the database schema (and the application role when `Migration__ApplicationRole` is set) without needing Discord or model settings |
 | `dotnet run -- ask "<question>"` | Answers from the terminal; add `--verbose` to print retrieved passages; exits non-zero on refusal |
 
 ## HTTP endpoints (bot mode)
@@ -59,4 +61,4 @@ API keys are never committed - use environment variables or a git-ignored
 | Endpoint | Does |
 |---|---|
 | `GET /healthz` | Liveness/readiness - database and gateway connectivity |
-| `POST /reindex` | In-cluster/local ingestion endpoint; requires the shared-secret header; returns 409 if a run is already in progress. Production has no public route; use **Reindex - Production** on `main` |
+| `POST /reindex` | In-cluster/local ingestion endpoint; requires the shared secret in the `X-Reindex-Secret` header (`Cratis__Prompter__ReindexSecret`), returns 202 when started, and a full run (`?full=true`) also needs the `X-Reindex-Confirmation: FULL REINDEX` header; returns 409 if a run is already in progress. Production has no public route; use **Reindex - Production** on `main` |
