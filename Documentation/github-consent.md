@@ -7,7 +7,7 @@ description: Review Prompter's GitHub issue consent contract, immutable reporter
 
 # GitHub issue consent and App authentication
 
-Filing is disabled by default. This slice does **not** activate a deployment or wire the shared host automatically.
+Filing is disabled by default. The shared host registers GitHub App authentication, but nothing here activates filing in a deployment.
 
 ## Reporter consent
 
@@ -40,7 +40,7 @@ Presence of `InstallationRepositoriesJson` replaces inherited indexed entries af
 before authorization snapshots. Blank, null, malformed, non-array, child-only, and non-string values fail
 closed; blank is not removal. Remove the setting from **all** configuration providers to restore legacy
 indexed binding. Deployment App wiring always supplies this scalar, pins the API and projected key path,
-and forces writes and token fallback off. See [deployment inputs](../Deployment/README.md#offline-github-app-wiring).
+and forces writes and token fallback off. See [deployment inputs](https://github.com/Cratis/Prompter/blob/main/Deployment/README.md#offline-github-app-wiring).
 Provisioning, rotation, runtime identity, and live mount verification remain operator work.
 
 Do not put keys/tokens into source configuration, CLI arguments, examples, logs, or reports. Provision a restricted secret mount through the deployment's approved mechanism; restrict file access to the process identity. The `IAppKey` boundary permits another approved secret source without changing token issuance. A partial or broken App configuration never silently falls back to a static token.
@@ -49,26 +49,8 @@ Install the App only on the named repositories with **Issues: read and write** a
 
 RS256 App JWTs are signed locally (2048-bit minimum), backdated 60 seconds, and expire eight minutes after signing. JWTs go only to the fixed installation access-token endpoint. Installation tokens are memory-only, shared across concurrent callers, and refreshed with a one-minute expiry margin. API authorization is attached only after HTTPS, host, route, owner and repository validation. Both transports disable redirects/cookies/default credentials and HTTP client logging. Neither minting nor authenticated writes has an automatic retry policy.
 
-## Parent host integration
+## Host integration
 
-In `Source/Hosting/HostBuilderExtensions.cs`, add:
+The shared host already registers the issues client with `GitHubWriteGate` first and `AddGitHubAppAuthentication()` after it (`Source/Hosting/HostBuilderExtensions.cs`). This order matters: the protected gate rejects a disabled write **before** credential acquisition. The helper adds a separate narrow mint client, singleton policy/key/token cache and per-request authentication. Do not put the protected non-GET gate on the mint client, exempt arbitrary GitHub endpoints from it, or attach the App JWT to the issues client. Do not add retry/resilience handlers that replay writes. Existing admission, write kill switch, rate limits, and approved public-channel policy remain required. Request-time authorization independently fails closed on invalid App configuration or routing.
 
-```csharp
-using Cratis.Prompter.GitHub.Authentication;
-```
-
-Remove the legacy `client.DefaultRequestHeaders.Authorization = ...` assignment. Keep the existing user-agent setup and **outer** protected write gate. Change the end of the existing issues-client registration from:
-
-```csharp
-}).AddHttpMessageHandler<GitHubWriteGate>();
-```
-
-to:
-
-```csharp
-}).AddHttpMessageHandler<GitHubWriteGate>().AddGitHubAppAuthentication();
-```
-
-This order matters: the protected gate rejects a disabled write **before** credential acquisition. The helper adds a separate narrow mint client, singleton policy/key/token cache and per-request authentication. Do not put the protected non-GET gate on the mint client, exempt arbitrary GitHub endpoints from it, or attach the App JWT to the issues client. Do not add retry/resilience handlers that replay writes. Existing admission, write kill switch, rate limits, and approved public-channel policy remain required. Parent validation should also reject invalid App configuration/routing at startup; request-time authorization independently fails closed.
-
-The host registration and live App/secret provisioning remain parent/operator work. Offline specs use synthetic keys and fake HTTP only; they do not prove installation permissions, secret delivery, live GitHub behavior, or production activation.
+Live App and secret provisioning remains operator work. Offline specs use synthetic keys and fake HTTP only; they do not prove installation permissions, secret delivery, live GitHub behavior, or production activation.
