@@ -89,8 +89,8 @@ the slash-command registration delay described below when checking a new applica
 
 ## Gateway intents and slash commands
 
-The bot requests four gateway intents on startup - `Guilds`, `GuildMessages`, `MessageContent`, and
-`GuildMessageReactions` - so the privileged **Message Content** intent enabled in step 2 must stay switched on
+The bot requests three gateway intents on startup - `Guilds`, `GuildMessages`, and
+`MessageContent` - so the privileged **Message Content** intent enabled in step 2 must stay switched on
 to match. NetCord registers the `/ask` slash command on startup; global registration can take up to an hour to
 propagate the first time, while guild-scoped registration is instant.
 
