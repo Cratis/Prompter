@@ -10,6 +10,7 @@ using NSubstitute;
 
 namespace Cratis.Prompter.Specs.for_ConversationAssistance.when_answering;
 
+[PerFactSpecificationLifecycle]
 public class and_advice_cannot_authorize_actions : Specification
 {
     readonly IAnswers _answers = Substitute.For<IAnswers>();

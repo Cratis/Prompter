@@ -5,6 +5,7 @@ using NSubstitute;
 
 namespace Cratis.Prompter.Specs.for_IssueAdmission.when_authorizing;
 
+[PerFactSpecificationLifecycle]
 public class and_the_parent_is_denied : given.an_issue_interaction
 {
     string _token = null!;

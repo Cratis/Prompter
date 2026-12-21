@@ -6,6 +6,7 @@ using NSubstitute;
 
 namespace Cratis.Prompter.Specs.for_IssueAdmission.when_authorizing;
 
+[PerFactSpecificationLifecycle]
 public class and_the_reporter_is_wrong : given.an_issue_interaction
 {
     readonly IssueConsent _owner = new(4, 1, 70);

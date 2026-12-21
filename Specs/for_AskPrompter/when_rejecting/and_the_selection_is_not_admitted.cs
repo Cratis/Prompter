@@ -5,6 +5,7 @@ using NetCord;
 
 namespace Cratis.Prompter.Specs.for_AskPrompter.when_rejecting;
 
+[PerFactSpecificationLifecycle]
 public class and_the_selection_is_not_admitted : given.an_interaction
 {
     [Theory]
