@@ -31,7 +31,7 @@ public static class AnswerGeneration
         ["Assurance"] = InteractionProduct.Assurance
     };
 
-    static readonly JsonElement _schema = JsonDocument.Parse(
+    static readonly JsonElement _schema = JsonElement.Parse(
         """
         {
           "type": "object",
@@ -44,7 +44,7 @@ public static class AnswerGeneration
           "required": ["text", "category", "product", "suggestions"],
           "additionalProperties": false
         }
-        """).RootElement.Clone();
+        """);
 
     /// <summary>Gets the response format that requests the structured envelope.</summary>
     public static ChatResponseFormat Format { get; } = ChatResponseFormat.ForJsonSchema(_schema, "prompter_answer", "A grounded answer with triage signals.");
