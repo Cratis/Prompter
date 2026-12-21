@@ -6,6 +6,7 @@ using Cratis.Prompter.Specs.Fakes;
 
 namespace Cratis.Prompter.Specs.for_PendingIssues.when_holding_a_draft;
 
+[PerFactSpecificationLifecycle]
 public class and_another_is_already_held : Specification
 {
     readonly PendingIssues _pending = new(new ControlledTime(DateTimeOffset.UnixEpoch));

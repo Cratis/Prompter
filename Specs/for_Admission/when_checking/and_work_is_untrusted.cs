@@ -7,6 +7,7 @@ using Microsoft.Extensions.Options;
 
 namespace Cratis.Prompter.Specs.for_Admission.when_checking;
 
+[PerFactSpecificationLifecycle]
 public class and_work_is_untrusted : Specification
 {
     Admission _admission = null!;

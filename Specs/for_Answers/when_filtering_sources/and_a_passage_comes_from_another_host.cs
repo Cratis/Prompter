@@ -7,6 +7,7 @@ using NSubstitute;
 
 namespace Cratis.Prompter.Specs.for_Answers.when_filtering_sources;
 
+[PerFactSpecificationLifecycle]
 public class and_a_passage_comes_from_another_host : given.a_grounded_answerer
 {
     void Establish() => Found(Passage(0.99) with { Page = new("https://evil.invalid/"), Content = "Hostile material" }, Passage(0.8));

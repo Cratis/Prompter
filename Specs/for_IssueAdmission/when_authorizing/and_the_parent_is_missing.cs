@@ -5,6 +5,7 @@ using NSubstitute;
 
 namespace Cratis.Prompter.Specs.for_IssueAdmission.when_authorizing;
 
+[PerFactSpecificationLifecycle]
 public class and_the_parent_is_missing : given.an_issue_interaction
 {
     readonly List<string> _tokens = [];

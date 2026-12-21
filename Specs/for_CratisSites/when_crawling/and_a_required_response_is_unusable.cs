@@ -6,6 +6,7 @@ using Cratis.Prompter.Ingestion;
 
 namespace Cratis.Prompter.Specs.for_CratisSites.when_crawling;
 
+[PerFactSpecificationLifecycle]
 public class and_a_required_response_is_unusable : given.a_site
 {
     [Theory]

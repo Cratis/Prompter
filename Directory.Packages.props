@@ -5,7 +5,7 @@
   </PropertyGroup>
   <ItemGroup>
     <!-- Cratis -->
-    <PackageVersion Include="Cratis.Fundamentals" Version="7.27.0" />
+    <PackageVersion Include="Cratis.Fundamentals" Version="7.39.2" />
     <!-- Discord -->
     <PackageVersion Include="NetCord" Version="1.0.0-beta.28" />
     <PackageVersion Include="NetCord.Hosting" Version="1.0.0-beta.28" />
@@ -37,8 +37,8 @@
     <!-- Pulumi's transitive 1.9.0 exporter/API carry GHSA-4625-4j76-fww9 and GHSA-g94r-2vxg-569j.
          Specs explicitly selects the first patched exporter, which also requires the patched API. -->
     <PackageVersion Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" Version="1.15.3" />
-    <PackageVersion Include="Cratis.Specifications" Version="5.1.0" />
-    <PackageVersion Include="Cratis.Specifications.XUnit.v3" Version="5.1.0" />
+    <PackageVersion Include="Cratis.Specifications" Version="5.4.1" />
+    <PackageVersion Include="Cratis.Specifications.XUnit.v3" Version="5.4.1" />
     <PackageVersion Include="NSubstitute" Version="6.2.0" />
     <PackageVersion Include="xunit.v3.mtp-off" Version="4.0.2" />
     <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.1" />
