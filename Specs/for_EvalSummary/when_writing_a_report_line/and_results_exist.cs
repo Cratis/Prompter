@@ -25,7 +25,7 @@ public class and_results_exist : Specification
     void Because()
     {
         _line = _summary.ReportLine();
-        _report = JsonDocument.Parse(_line[EvalSummary.ReportMarker.Length..]).RootElement;
+        _report = JsonElement.Parse(_line[EvalSummary.ReportMarker.Length..]);
     }
 
     [Fact] void should_start_with_the_marker() => _line.StartsWith(EvalSummary.ReportMarker, StringComparison.Ordinal).ShouldBeTrue();
